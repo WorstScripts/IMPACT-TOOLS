@@ -2,7 +2,7 @@
 
 Free Windows tools by IMPACT.
 
-## Impact Macro
+## Impact - Macro
 
 Record what you do, edit every step, and play it back. Comes with an auto clicker, key presser, key holder and auto typer.
 
@@ -43,7 +43,7 @@ Hotkeys start empty, so nothing gets in the way of your games. Pick your own in 
 
 ### How to use it
 
-1. Download `ImpactMacro.exe` and open it.
+1. Download `Impact-Macro.exe` and open it.
 2. Go to **Settings > Hotkeys** and set Failsafe, Record and Play.
 3. Press your Record key, do your thing, then press it again.
 4. Press your Play key to play it back. Press it again to stop.
@@ -74,5 +74,5 @@ Join the Discord: [discord.gg/worst](https://discord.gg/worst)
 - Windows may show "Windows protected your PC" because the app isn't signed. Only download it from this page. To continue, choose **More info > Run anyway**.
 - Recordings save every key you press, so never type a password while recording.
 - Recorded clicks use exact screen positions, so they can miss on a different screen size.
-- If a game runs as administrator, run Impact Macro as administrator too.
+- If a game runs as administrator, run Impact - Macro as administrator too.
 - Some games ban macros and auto clickers. Check the rules first.
