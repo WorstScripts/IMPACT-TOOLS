@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,interactive-widget=resizes-visual">
+<meta name="theme-color" content="#0e0e0e">
+<title>Impact - Gym</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <nav><div id="mark" class="spin"></div><img src="crown.png" alt=""></nav>
+  <section class="page" id="home"></section>
+  <section class="page" id="work"></section>
+  <section class="page" id="moves"></section>
+  <section class="page" id="guide"></section>
+  <section class="page" id="prog"></section>
+  <section class="page" id="set"></section>
+  <section class="page" id="edit"></section>
+  <div id="rest">
+    <div class="l"><span class="sub">Next set</span><strong id="next"></strong><span class="sub" id="nextof"></span></div>
+    <div class="dial"><svg viewBox="0 0 340 340" aria-hidden="true"><circle cx="170" cy="170" r="160" fill="#171614" stroke="#3d3b37" stroke-width="2"/><circle cx="170" cy="170" r="150" fill="none" stroke="#322819" stroke-width="14"/><circle id="arc" cx="170" cy="170" r="150" fill="none" stroke="#e3bd6c" stroke-width="14" stroke-linecap="round" stroke-dasharray="942.5" transform="rotate(-90 170 170)"/><circle cx="170" cy="170" r="122" fill="none" stroke="#3d3b37" stroke-width="2"/></svg><div class="time"><span id="sec"></span><small>Rest</small></div></div>
+    <div class="r"><button class="btn" data-a="t" data-n="15">+15 seconds</button><button class="btn" data-a="t" data-n="-15">−15 seconds</button><button class="go" data-a="skip">Skip rest</button></div>
+  </div>
+  <div id="sheet"></div>
+  <div id="toast" role="status"></div>
+  <div id="open"><canvas aria-hidden="true"></canvas><div class="name"><img src="crown.png" alt=""><b class="logo" role="img" aria-label="Impact"></b><span>Gym</span></div></div>
+</div>
+<div id="turn"><img src="crown.png" alt=""><p>Turn your phone sideways</p></div>
+<script src="figure.js"></script>
+<script src="exercises.js"></script>
+<script src="store.js"></script>
+<script src="opening.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
