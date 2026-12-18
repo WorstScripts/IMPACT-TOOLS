@@ -1,6 +1,20 @@
 # [IMPACT] TOOLS
 
-Free Windows tools by IMPACT.
+Free tools by IMPACT: **Impact - Macro** for Windows and **Impact - Gym** for Android.
+
+## Impact - Gym
+
+A gym workout tracker for your phone. Log sets, reps and weight, see which plates to load, time your rest, and watch how each exercise is done.
+
+### [Open Impact - Gym](https://worstscripts.github.io/IMPACT-TOOLS/gym/)
+
+1. Open the link in Chrome on your Android phone.
+2. Tap the menu (three dots), then **Add to Home screen**, then **Install**.
+3. Open it from your home screen. It turns sideways by itself and works without internet.
+
+Your workouts stay on your phone. There is no account. Save a backup file now and then in **Settings > Backup**, because clearing Chrome's data also clears your workouts.
+
+The moving guides show the general idea of each exercise. If something hurts, stop and ask a trainer.
 
 ## Impact - Macro
 
