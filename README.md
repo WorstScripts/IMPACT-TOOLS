@@ -4,9 +4,9 @@ Free tools by IMPACT: **Impact - Macro** for Windows and **Impact - Gym** for An
 
 ## Impact - Gym
 
-A gym workout tracker for your phone. Log sets, reps and weight, see which plates to load, time your rest, and watch how each exercise is done.
+A gym workout tracker for your phone with 1,103 exercises: weights, machines, bodyweight, cardio and stretches. Log sets, reps, weight, distance and time, see which plates to load, and time your rest. Every exercise has simple steps, and 369 have a moving guide.
 
-### [Download Impact-Gym.apk](https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/gym-1.0.0/Impact-Gym.apk)
+### [Download Impact-Gym.apk](https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/gym-1.1.0/Impact-Gym.apk)
 
 1. Download the file on your Android phone (Android 8 or newer) and open it.
 2. Android warns you because it isn't from the Play Store. Allow installs from your browser, then tap **Install**.
