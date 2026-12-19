@@ -6,7 +6,7 @@ const opening = (() => {
   const SET = [{ r: 100, w: 30, at: .85, kg: '20' }, { r: 84, w: 24, at: 1.4, kg: '15' }, { r: 66, w: 19, at: 1.88, kg: '10' }];
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), near = x => 1 + .09 * x / TIP;
   const make = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
-  let art = null, plates = [], dust = [], raf = 0, t0 = 0, prev = 0, sounds = null, muted = false;
+  let art = null, plates = [], dust = [], raf = 0, t0 = 0, prev = 0, sounds = null, muted = false, sharp = 2, seen = [];
 
   // ---- the pictures, drawn once ----
   function face(p) {
@@ -77,9 +77,10 @@ const opening = (() => {
 
   const el = () => document.querySelector('#open');
   function stop() { cancelAnimationFrame(raf); raf = 0; el().className = ''; }
-  function size() { const c = el().querySelector('canvas'), k = Math.min(2, (window.stageScale || 1) * (devicePixelRatio || 1)), w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * k)) { c.width = Math.round(w * k); c.height = Math.round(h * k); } const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); return [g, w, h]; }
+  function size() { const c = el().querySelector('canvas'), k = Math.min(sharp, (window.stageScale || 1) * (devicePixelRatio || 1)), w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * k)) { c.width = Math.round(w * k); c.height = Math.round(h * k); } const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); return [g, w, h]; }
   function tick(now) {
     if (!t0) { t0 = prev = now; } const dt = Math.min(.05, (now - prev) / 1000), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, t = calm ? LIFT + 3 : (now - t0) / 1000; prev = now;
+    if (dt && seen.length < 9 && seen.push(dt) === 9 && seen.slice(3).sort()[3] > .024) sharp = 1; // a slower phone gets a lighter picture instead of a choppy one
     if (!calm && t > LIFT && !tick.up) { tick.up = true; play(sounds && sounds.rack, 0, .7); }
     draw(...size(), t, dt); if (t > LIFT + .25) el().classList.add('lit'); const left = calm ? (now - t0) / 1000 - 1.2 : t - END; if (left > 0) el().classList.add('out'); if (left > .4) return stop(); raf = requestAnimationFrame(tick);
   }

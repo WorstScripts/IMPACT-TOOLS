@@ -59,6 +59,7 @@ for (const k in EX) EX[k].total = EX[k].reps.reduce((s, r) => s + r[0], 0);
 
 // Where the rep is right now: how far through the lift, and which cue to show
 function repAt(ex, sec) {
+  if (ex.loop) { const n = Math.floor(sec / (ex.loop > 2 ? ex.loop / ex.cues.length : 3)); return { t: sec / ex.loop % 1, step: ex.cardio ? -1 : 1, cue: ex.cues[n % ex.cues.length], breath: '', work: 1 }; }
   let s = sec % ex.total;
   for (const r of ex.reps) { if (s < r[0]) return { t: mix(r[1], r[2], ease(s / r[0])), step: r[3], cue: r[4], breath: r[5], work: r[2] !== r[1] ? 1 : .7 }; s -= r[0]; }
   return { t: ex.reps[0][1], step: ex.reps[0][3], cue: ex.reps[0][4], breath: '', work: 1 };
@@ -70,7 +71,7 @@ function drawFigure(cv, ex, t, work = 1) {
   const g = cv.getContext('2d'), [x0, x1, y0, y1] = ex.view, S = Math.min(W / (x1 - x0), H / (y1 - y0 + .1)), ox = W / 2 - (x0 + x1) / 2 * S, oy = H - (H - (y1 - y0 + .1) * S) / 2 - .06 * S + y0 * S;
   const P = p => [ox + p[0] * S, oy - p[1] * S];
   g.clearRect(0, 0, W, H); g.lineCap = g.lineJoin = 'round';
-  const p = ex.pose(t), leg = p.knee ? { mid: p.knee, end: p.ankle } : joint(p.hip, p.ankle, L.thigh, L.shin, 1), leg2 = p.ankle2 ? joint(p.hip, p.ankle2, L.thigh, L.shin, 1) : leg, arm = p.el ? { mid: p.el, end: p.hand } : joint(p.sh, p.hand, L.arm, L.fore, p.elbow || -1), knee = leg.mid, an = leg.end, el = arm.mid, hand = arm.end;
+  const p = ex.pose(t), leg = p.knee ? { mid: p.knee, end: p.ankle } : joint(p.hip, p.ankle, L.thigh, L.shin, 1), leg2 = p.ankle2 ? joint(p.hip, p.ankle2, L.thigh, L.shin, 1) : leg, arm = p.el ? { mid: p.el, end: p.hand } : joint(p.sh, p.hand, L.arm, L.fore, p.elbow || -1), knee = leg.mid, an = leg.end, el = arm.mid, hand = arm.end, arm2 = p.hand2 ? (p.el2 ? { mid: p.el2, end: p.hand2 } : joint(p.sh, p.hand2, L.arm, L.fore, p.elbow || -1)) : arm;
   const tx = (p.sh[0] - p.hip[0]) / L.torso, ty = (p.sh[1] - p.hip[1]) / L.torso; let hd = p.head; if (!hd) { const u = p.up || 0, a = tx * (1 - u), b = ty * (1 - u) + u, n = Math.hypot(a, b); hd = [p.sh[0] + .2 * a / n + .02, p.sh[1] + .2 * b / n]; }
 
   const limb = (a, b, r1, r2, c) => { // a tapered limb: the outline around two circles
@@ -87,17 +88,20 @@ function drawFigure(cv, ex, t, work = 1) {
     g.fillStyle = f; g.beginPath(); g.moveTo(...s); g.bezierCurveTo(...c1, ...c2, ...e); g.quadraticCurveTo(...b1, ...s); g.fill(); g.restore();
   };
   const far = q => [q[0] + .05, q[1] + .018], body = '#57534c', shade = '#2b2926', edge = '#6a655c';
-  const foot = (a, c) => p.toes ? limb(a, [a[0] + .03, a[1] - .1], .036, .026, c) : p.tip ? limb(a, [a[0] + .16 - (a[1] - .08) * .3, .032], .04, .024, c) : p.point ? limb(a, [a[0] + (a[1] - knee[1]) * -.3 + .02, a[1] + (a[0] - knee[0]) * .3], .038, .022, c) : p.hang ? limb(a, [a[0] + .03, a[1] - .14], .036, .022, c) : (limb([a[0] - .05, a[1] - .045], [a[0] + .17, a[1] - .055], .036, .022, c), dot([a[0], a[1] - .015], .042, c));
+  const aim = (a, d, c) => limb(a, ang(a, .17, d), .038, .023, c);
+  const foot = (a, c) => p.foot != null ? aim(a, p.foot, c) : p.toes ? limb(a, [a[0] + .03, a[1] - .1], .036, .026, c) : p.tip ? limb(a, [a[0] + .16 - (a[1] - .08) * .3, .032], .04, .024, c) : p.point ? limb(a, [a[0] + (a[1] - knee[1]) * -.3 + .02, a[1] + (a[0] - knee[0]) * .3], .038, .022, c) : p.hang ? limb(a, [a[0] + .03, a[1] - .14], .036, .022, c) : (limb([a[0] - .05, a[1] - .045], [a[0] + .17, a[1] - .055], .036, .022, c), dot([a[0], a[1] - .015], .042, c));
 
   // floor and bench
   if (!p.hang) { const f = g.createLinearGradient(0, 0, W, 0); f.addColorStop(0, 'transparent'); f.addColorStop(.5, 'rgba(227,189,108,.5)'); f.addColorStop(1, 'transparent'); g.strokeStyle = f; g.lineWidth = .009 * S; g.beginPath(); g.moveTo(0, P([0, 0])[1]); g.lineTo(W, P([0, 0])[1]); g.stroke(); }
   for (const l of p.legs || []) limb(l, [l[0], .02], .016, .016, '#26231f');
   for (const q of p.pads || []) limb(q[0], q[1], q[2] || .035, q[2] || .035, '#3a352d');
   if (p.post) { limb([p.post, .02], [p.post, 2.08], .018, .018, '#26231f'); limb([p.post, 2.08], [p.cable[0], 2.08], .018, .018, '#26231f'); }
+  for (const c of p.rings || []) { const C = P(c); g.fillStyle = '#1b1916'; g.strokeStyle = '#5d5138'; g.lineWidth = .02 * S; g.beginPath(); g.arc(C[0], C[1], c[2] * S, 0, 7); g.fill(); g.stroke(); dot(c, .025, '#5d5138'); }
+  for (const l of p.lines || []) { g.strokeStyle = '#a58a55'; g.lineWidth = .016 * S; g.beginPath(); g.moveTo(...P(l[0])); g.lineTo(...P(l[1])); g.stroke(); }
   if (p.cable) { const A = P(p.cable), B = P(hand); g.strokeStyle = '#a58a55'; g.lineWidth = .009 * S; g.beginPath(); g.moveTo(...A); g.lineTo(...B); g.stroke(); dot(p.cable, .035, '#5a5040'); }
 
   // far side
-  limb(far(p.hip), far(leg2.mid), .085, .055, shade); limb(far(leg2.mid), far(leg2.end), .055, .036, shade); p.ankle2 ? limb(far(leg2.end), [p.ankle2[0] + .14, .035], .036, .024, shade) : foot(far(an), shade); limb(far(p.sh), far(el), .055, .04, shade); limb(far(el), far(hand), .042, .026, shade);
+  limb(far(p.hip), far(leg2.mid), .085, .055, shade); limb(far(leg2.mid), far(leg2.end), .055, .036, shade); p.ankle2 ? (p.foot2 != null ? aim(far(leg2.end), p.foot2, shade) : limb(far(leg2.end), [p.ankle2[0] + .14, .035], .036, .024, shade)) : foot(far(an), shade); limb(far(p.sh), far(arm2.mid), .055, .04, shade); limb(far(arm2.mid), far(arm2.end), .042, .026, shade);
 
   // body
   limb(p.hip, knee, .092, .058, body); limb(knee, an, .058, .038, body); foot(an, edge);
@@ -116,6 +120,8 @@ function drawFigure(cv, ex, t, work = 1) {
   muscle(p.sh, el, 1, .07, .22, .98, 'bi'); muscle(p.sh, el, -1, .07, .18, .95, 'tri'); muscle(el, hand, 1, .05, .05, .7, 'fore');
   if (ex.on.delt) { const D = P(p.sh), v = ex.on.delt; g.save(); g.globalAlpha = .35 + .65 * v; g.shadowColor = 'rgba(240,190,90,' + v * work * .75 + ')'; g.shadowBlur = .09 * S; const f = g.createRadialGradient(D[0] - .02 * S, D[1] - .02 * S, 0, D[0], D[1], .07 * S); f.addColorStop(0, '#ffe9b4'); f.addColorStop(.5, '#e3bd6c'); f.addColorStop(1, '#8d6c34'); g.fillStyle = f; g.beginPath(); g.arc(D[0], D[1], .068 * S, 0, 7); g.fill(); g.restore(); }
   if (p.prop === 'bar') dot(hand, .02, '#ffe9b4');
+  if (p.prop === 'grip') dot(hand, .03, '#e3bd6c');
+  if (p.prop === 'kb') { const a = Math.atan2(hand[1] - p.sh[1], hand[0] - p.sh[0]), c = [hand[0] + Math.cos(a) * .13, hand[1] + Math.sin(a) * .13]; limb(hand, c, .028, .05, '#b99a58'); dot(c, .085, '#e3bd6c'); }
   if (p.prop === 'db') { plate(hand, .085, 1); dot(hand, .03, '#e3bd6c'); }
   if (p.cable) limb([hand[0] - .03, hand[1] + .012], [hand[0] + .05, hand[1] - .012], .014, .014, '#e3bd6c');
   if (p.prop === 'bell') { const a = Math.atan2(hand[1] - el[1], hand[0] - el[0]) + Math.PI / 2, o = [Math.cos(a) * .09, Math.sin(a) * .09], A = [hand[0] - o[0], hand[1] - o[1]], B = [hand[0] + o[0], hand[1] + o[1]]; limb(A, B, .013, .013, '#b99a58'); for (const q of [A, B]) limb([q[0] - o[0] * .25, q[1] - o[1] * .25], [q[0] + o[0] * .25, q[1] + o[1] * .25], .052, .052, '#e3bd6c'); }
