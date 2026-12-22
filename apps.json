@@ -1,7 +1,7 @@
 {
   "_note": "Read by worst.homes/apps: each card downloads the file listed here. Update it after every new release.",
   "macro": {"version": "1.5.1", "url": "https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/v1.5.1/Impact-Macro.exe", "size": 228352},
-  "tools": {"version": "9.5", "url": "https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/tools-9.5/Impact-Tools-9.5.apk", "size": 740057},
+  "tools": {"version": "9.6", "url": "https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/tools-9.6/Impact-Tools-9.6.apk", "size": 740060},
   "board": {"version": "3.4", "url": "https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/board-3.4/Impact-Board-3.4.apk", "size": 509029},
   "manager": {"version": "1", "url": "https://github.com/WorstScripts/WORST---Account-Manager/releases/download/V1/WORST.exe", "size": 162268713}
 }
