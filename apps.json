@@ -3,5 +3,5 @@
   "macro": {"version": "1.5.1", "url": "https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/v1.5.1/Impact-Macro.exe", "size": 228352},
   "tools": {"version": "10.3.1", "url": "https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/tools-10.3.1/Impact-Tools-10.3.1.apk", "size": 16980492},
   "board": {"version": "3.5", "url": "https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/board-3.5/Impact-Board-3.5.apk", "size": 509030},
-  "manager": {"version": "2.0.1", "url": "https://github.com/WorstScripts/WORST---Account-Manager/releases/download/v2.0.1/WORST-Account-Manager.exe", "size": 100020040}
+  "manager": {"version": "2.1.0", "url": "https://github.com/WorstScripts/WORST---Account-Manager/releases/download/v2.1.0/WORST-Account-Manager.exe", "size": 100040008}
 }
