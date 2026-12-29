@@ -1,6 +1,6 @@
 # [IMPACT] TOOLS
 
-Free tools by IMPACT: **Impact - Macro** for Windows and **Impact - Gym** for Android.
+Free tools by IMPACT: **Impact - Macro** for Windows, and **Impact - Gym** and **Impact - Translate** for Android.
 
 ## Impact - Gym
 
@@ -19,6 +19,18 @@ To update, download the new file and install it over the old one. Your workouts 
 Don't want to install a file? [Use it in Chrome](https://worstscripts.github.io/IMPACT-TOOLS/gym/). Workouts don't move between the two by themselves. Use **Backup** in one and **Restore** in the other.
 
 The moving guides show the general idea of each exercise. If something hurts, stop and ask a trainer.
+
+## Impact - Translate
+
+Translates text, photos, pictures, voice recordings and videos into 44 languages, and explains slang and context. You can write a reply and copy it in their language.
+
+### [Download Impact-Translate-1.0.apk](https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/translate-1.0/Impact-Translate-1.0.apk)
+
+1. Download the file on your Android phone (Android 9 or newer) and open it.
+2. Android warns you because it isn't from the Play Store. Allow installs from your browser, then tap **Install**.
+3. Paste your own DeepSeek key, which you can make at platform.deepseek.com. It's stored encrypted on your phone.
+
+Voice and video need a 375 MB speech model, downloaded once inside the app. Speech is turned into text on your phone. The text, pictures and video frames you translate are sent to DeepSeek; recordings are not.
 
 ## Impact - Macro
 
