@@ -22,9 +22,9 @@ The moving guides show the general idea of each exercise. If something hurts, st
 
 ## Impact - Translate
 
-Translates text, photos, pictures, voice recordings and videos into 44 languages, and explains slang and context. You can write a reply and copy it in their language.
+Translates text, photos, pictures, voice recordings and videos into 44 languages, and explains slang and context. You can write a reply and copy it in their language. Photos come back as the same photo with the text in your language.
 
-### [Download Impact-Translate-1.1.apk](https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/translate-1.1/Impact-Translate-1.1.apk)
+### [Download Impact-Translate-1.2.apk](https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/translate-1.2/Impact-Translate-1.2.apk)
 
 1. Download the file on your Android phone (Android 9 or newer) and open it.
 2. Android warns you because it isn't from the Play Store. Allow installs from your browser, then tap **Install**.
