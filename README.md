@@ -22,15 +22,15 @@ The moving guides show the general idea of each exercise. If something hurts, st
 
 ## Impact - Translate
 
-Translates text, photos, pictures, voice recordings and videos into 44 languages, and explains slang and context. You can write a reply and copy it in their language. Photos come back as the same photo with the text in your language.
+Translates text, photos, pictures, voice recordings and videos into 44 languages, and explains slang and context. You can write a reply and copy it in their language, or talk to the AI in its own tab. Photos come back as the same photo with the text in your language.
 
-### [Download Impact-Translate-1.4.apk](https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/translate-1.4/Impact-Translate-1.4.apk)
+### [Download Impact-Translate-1.5.apk](https://github.com/WorstScripts/IMPACT-TOOLS/releases/download/translate-1.5/Impact-Translate-1.5.apk)
 
 1. Download the file on your Android phone (Android 9 or newer) and open it.
 2. Android warns you because it isn't from the Play Store. Allow installs from your browser, then tap **Install**.
 3. Enter the code you were given. If you don't have one, paste your own DeepSeek key, which you can make at platform.deepseek.com. It's stored encrypted on your phone.
 
-The file is about 427 MB because the speech model is built in, so there's nothing else to download. Speech is turned into text on your phone. The text, pictures and video frames you translate are sent to DeepSeek; recordings are not. With a code they go through worst.homes, and the owner of the code sees your name and how much you translate, not what.
+The file is about 430 MB because the speech model is built in, so there's nothing else to download. Speech is turned into text on your phone. The text, pictures and video frames you translate are sent to DeepSeek; recordings are not. With a code they go through worst.homes, and the owner of the code sees your name and how much you translate, not what.
 
 ## Impact - Macro
 
